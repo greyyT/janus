@@ -17,6 +17,7 @@ pnpm <script> -- <variables>
 | `brain:calendar` | `tsx tools/brain/calendar.ts` | `--date YYYY-MM-DD`, `--json` |
 | `brain:calendar:add` | `tsx tools/brain/calendar-add.ts` | `--url URL`, `--name TEXT`, `--timezone TZ`, `--json` |
 | `brain:book:lookup` | `tsx tools/brain/book-lookup.ts` | exactly one of `--query TEXT`, `--isbn ISBN`, or `--url URL`; optional `--max-depth 1-10`, `--json` |
+| `brain:audit` | `tsx tools/brain/audit.ts` | `--json` |
 | `brain:sessions` | `tsx tools/brain/sessions.ts` | `--date YYYY-MM-DD`, `--json` |
 | `brain:transcript` | `tsx tools/brain/transcript.ts` | `PATH`, `--raw` |
 | `dream` | `tools/dream/dream.sh` | `catch-up`, `--dry-run`, `--prompt PATH` (no `--`) |
@@ -62,6 +63,13 @@ pnpm <script> -- <variables>
 - Ambiguous title or edition matches are returned for selection rather than silently resolved.
 - Missing trustworthy contents are reported explicitly; the command does not invent chapters.
 - `--json`: emit the structured lookup result for agent workflows.
+
+### `brain:audit`
+
+- Read-only worklist scan for the `brain-audit` skill; it changes nothing.
+- Reports, in worklist order: root notes (marked when `.janus/dream/kept` lists them); top-level concept notes with no link to or from another non-hub concept note (a hub links to 3+ concept notes); journal days after the last audit (`.janus/brain-audit/last`, else the last 7 days), excluding today; pages over 5,000 words; pages with dated log entries older than ~2 months (weekly rollup) or ~4 months (monthly rollup); wikilinks to missing pages, ignoring code and attachments.
+- HOME and Compass are listed as a manual review step, not scanned.
+- `--json`: print the report as JSON.
 
 ### `brain:sessions`
 

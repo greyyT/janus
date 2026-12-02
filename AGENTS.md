@@ -17,6 +17,7 @@ Janus is a Markdown-first knowledge system and personal operating system.
 - Dream (`docs/dream.md`) consolidates each day overnight and proposes every change as one pull request; merging it is the user's approval.
 - `.janus/calendar/` is local optional calendar feed config read by `pnpm brain:calendar`; it is not durable knowledge.
 - `.janus/dream/` is local Dream run state and log; it is not durable knowledge.
+- `.janus/brain-audit/last` is the local date of the last completed brain audit, read by `pnpm brain:audit`; it is not durable knowledge.
 - `.janus/orientation.json` is local state for the daily orientation (`docs/ticket.md`); it is not durable knowledge.
 
 ## Source-of-truth hierarchy

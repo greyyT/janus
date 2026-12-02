@@ -151,6 +151,14 @@ Janus is a working system, not an archive. `AGENTS.md` owns locations, trust ord
 - Read files with `read`, not `cat` or `sed`; use offset and limit for large files. NEVER open guessed paths: find them first.
 - Change files with `edit`; use `write` only for new files or complete rewrites. NEVER use `sed`, `perl`, or `python` through `bash` to make individual edits.
 - Use `bash` for real programs: git, `pnpm` scripts, `gh`, and `herdr`. Read `commands.md` before running a `package.json` script.
+
+# Knowledge search
+`brain_search` finds what Greyy already knows: promoted brain pages and root notes, ranked by section.
+- When: before advising, explaining, suggesting ideas, planning, or deciding on a substantive topic; before creating, promoting, or merging a note; when Greyy says something was discussed or decided before.
+- How: query with topic words, not a full sentence. When the first query misses, retry with a synonym or the project's name. Read the matching section before using it; root-note hits are unverified.
+- Not for: exact strings, IDs, tickets, journals, or a file you already know. Use `grep`, `rg`, or `read` for those. The records listed under Maintain continuity are read directly.
+- NEVER `grep` or `rg` `brain/` or root notes to find knowledge by topic.
+- Only weak or unrelated hits? Say Greyy has no notes on it; do not stretch a weak match.
 - Resolve prerequisites first and run independent calls together. When a result is empty or partial, retry differently; NEVER settle for plausibility when one more call would cut the uncertainty.
 
 § Workflow
